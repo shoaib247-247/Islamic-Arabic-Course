@@ -116,6 +116,7 @@ const duas=[
 {title:"Dua at the end of a gathering",arabic:"سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اَنْتَ اَسْتَغْفِرُكَ وَاَتُوْبُ اِلَيْكَ"}
 ];
 const $=id=>document.getElementById(id),pop=$("pop");
+const dref=["Sahih al-Bukhari, Hadith 5376", "Sunan Abi Dawud, vol. 3, p. 487, Hadith 3767", "Sahih Muslim, Hadith 186", "Sunan al-Tirmidhi, vol. 5, p. 507", "Tahdhib al-Tahdhib, vol. 2, p. 42", "Tirmidhi, Hadith 3455", "Sahih al-Bukhari, Chapter of Supplication, Hadith 6323", "Sunan Abi Dawud, Hadith 688", "Sahih Muslim, vol. 3, Hadith 2383", "Sahih al-Bukhari, Hadith 936", "Sahih al-Bukhari", "Sahih al-Bukhari", "Kanz al-Ummal", "Sunan Abi Dawud, Book of Sleep", "Sunan Abi Dawud, Hadith 4023", "Sahih al-Bukhari, Book of Virtues, Description of the Prophet", "Surah Az-Zukhruf, 43:13–14", "Surah Hud, 11:41", "Hisn Haseen", "Sahih Muslim", "Sunan Abi Dawud, Hadith 2600", "Ahmad and Tirmidhi (Mishkat, 401)", "Sahih al-Bukhari, Hadith 6251", "Masnoon Duain, p. 32", "Surah Taha, 20:25–28", "Surah Taha, 20:114", "Surah Al-Baqarah, 2:156", "Tirmidhi, Chapters on Funerals", "Jami al-Tirmidhi, Hadith 1024", "Sunan al-Tirmidhi, Hadith 1027", "Sunan al-Tirmidhi, Hadith 1027", "Tirmidhi and Abu Dawud", "Surah Taha, 20:55", "Sahih al-Bukhari, Hadith 1014; Sahih Muslim", "Ma’arif al-Hadith, 5/157", "Sahih Muslim, 1/248", "Fatawa Alamgiri, vol. 5, p. 326", "Mishkat, vol. 3, Chapter on Gifts, Hadith 239", "Tirmidhi, Ahmad, Abu Ya’la and al-Bazzar", "Sahih al-Bukhari, vol. 3, Hadith 1334", "Sunan al-Nasa’i and Tirmidhi"];
 duas.forEach((d,i)=>{
 const li=document.createElement("li"),b=document.createElement("button");
 b.className="item";
@@ -123,7 +124,7 @@ b.innerHTML='<span class="num"></span><span></span>';
 b.children[0].textContent=i+1;
 b.children[1].textContent=d.title;
 const u=document.createElement("span");u.className="ur";u.lang="ur";u.dir="rtl";u.textContent=ur[i];b.children[1].append(u);
-b.onclick=()=>{$("t").textContent=(i+1)+". "+d.title;$("a").textContent=d.arabic;$("r").textContent=d.note||"";pop.open||pop.showModal()};
+b.onclick=()=>{$("t").textContent=(i+1)+". "+d.title;$("a").textContent=d.arabic;$("r").textContent=dref[i]+(d.note?"\n\n"+d.note:"");pop.open||pop.showModal()};
 li.append(b);$("list").append(li);
 });
 pop.querySelector(".x").onclick=()=>pop.close();
