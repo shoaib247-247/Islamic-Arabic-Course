@@ -45,6 +45,10 @@ nav{justify-content:center}
 .en,.urt{white-space:pre-line}
 .en:empty,.urt:empty{display:none}
 nav{gap:14px;white-space:nowrap;overflow-x:auto;justify-content:safe center}
+#ut{text-align:right;margin:0}
+.pn{position:sticky;bottom:-20px;display:flex;gap:10px;margin:16px -20px -20px;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
+.pn button{flex:1;min-height:44px;border:1px solid var(--accent);border-radius:10px;background:none;color:var(--accent);font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer}
+.pn button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -58,10 +62,12 @@ nav{gap:14px;white-space:nowrap;overflow-x:auto;justify-content:safe center}
 </main>
 <dialog id="pop" aria-labelledby="t">
 <header><h2 id="t"></h2><button class="x" aria-label="Close" autofocus>×</button></header>
+<p class="ur" id="ut" lang="ur" dir="rtl"></p>
 <p class="ar" id="a" lang="ar" dir="rtl"></p>
 <p class="en" id="en"></p>
 <p class="urt" id="urt" lang="ur" dir="rtl"></p>
 <p class="ref" id="r"></p>
+<div class="pn"><button id="prev">Previous</button><button id="next">Next</button></div>
 </dialog>
 <script>
 // Add new duas to this array
@@ -117,7 +123,7 @@ b.innerHTML='<span class="num"></span><span></span>';
 b.children[0].textContent=i+1;
 b.children[1].textContent=d.title;
 const u=document.createElement("span");u.className="ur";u.lang="ur";u.dir="rtl";u.textContent=ur[i];b.children[1].append(u);
-b.onclick=()=>{$("t").textContent=(i+1)+". "+d.title;$("a").textContent=d.arabic;$("r").textContent=d.note||"";pop.showModal()};
+b.onclick=()=>{$("t").textContent=(i+1)+". "+d.title;$("a").textContent=d.arabic;$("r").textContent=d.note||"";pop.open||pop.showModal()};
 li.append(b);$("list").append(li);
 });
 pop.querySelector(".x").onclick=()=>pop.close();
@@ -126,7 +132,7 @@ const qref=["Surah Al-Baqarah, 2:127", "Surah Al-Baqarah, 2:128", "Surah Al-Baqa
 rabbana.forEach((a,i)=>{
 const li=document.createElement("li"),b=document.createElement("button");
 b.className="item";b.textContent="Number "+(i+1);
-b.onclick=()=>{$("t").textContent=b.textContent;$("a").textContent=a;$("r").textContent=qref[i]+(i===11?"\n\nNote: In the verse, the word is اغْفِرْ (ighfir), without the “fa” (فَ). When this portion is recited on its own as a dua, it is read as فَاغْفِرْ (faghfir).":"");pop.showModal()};
+b.onclick=()=>{$("t").textContent=b.textContent;$("a").textContent=a;$("r").textContent=qref[i]+(i===11?"\n\nNote: In the verse, the word is اغْفِرْ (ighfir), without the “fa” (فَ). When this portion is recited on its own as a dua, it is read as فَاغْفِرْ (faghfir).":"");pop.open||pop.showModal()};
 li.append(b);$("rab").append(li);
 });
 const kalimat=[["Kalima 1","اول کلمہ","لَآ اِلٰهَ اِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ"],
@@ -145,7 +151,7 @@ const kalimat=[["Kalima 1","اول کلمہ","لَآ اِلٰهَ اِلَّا �
 kalimat.forEach(([t,n,a])=>{
 const li=document.createElement("li"),b=document.createElement("button"),w=document.createElement("span"),u=document.createElement("span");
 b.className="item";w.textContent=t;u.className="ur";u.lang="ur";u.dir="rtl";u.textContent=n;w.append(u);b.append(w);
-b.onclick=()=>{$("t").textContent=t;$("a").textContent=a;$("r").textContent="";pop.showModal()};
+b.onclick=()=>{$("t").textContent=t;$("a").textContent=a;$("r").textContent="";pop.open||pop.showModal()};
 li.append(b);$("kal").append(li);
 });
 const hadith=[["Belief in the Oneness of Allah (Tawheed)", "عقیدۂ توحید", "اَلْإِيْمَانُ بِضْعٌ وَسَبْعُوْنَ شُعْبَةً فَأَفْضَلُهَا قَوْلُ لَا إِلٰهَ إِلَّا اللّٰهُ", "Faith has over seventy branches, and the best of them is to affirm “There is no god but Allah.”", "ایمان کے ستر سے بھی زیادہ شعبے ہیں جن میں سب سے افضل ’’لا إلٰہ إلا اللہ‘‘ کا قائل ہونا ہے۔"],
@@ -191,10 +197,22 @@ const hadith=[["Belief in the Oneness of Allah (Tawheed)", "عقیدۂ توحی�
 hadith.forEach(([t,n,a,en,u],i)=>{
 const li=document.createElement("li"),b=document.createElement("button"),k=document.createElement("span"),w=document.createElement("span"),v=document.createElement("span");
 b.className="item";k.className="num";k.textContent=i+1;w.textContent=t;v.className="ur";v.lang="ur";v.dir="rtl";v.textContent=n;w.append(v);b.append(k,w);
-b.onclick=()=>{$("t").textContent=(i+1)+". "+t;$("a").textContent="عَنْ أَبِيْ هُرَيْرَةَ (رَضِيَ اللّٰهُ عَنْهُ) قَالَ: قَالَ رَسُوْلُ اللّٰهِ (ﷺ):\n"+a;$("en").textContent="Abu Hurayrah (may Allah be pleased with him) narrated that the Messenger of Allah (ﷺ) said:\n“"+en.replace(/“/g,"‘").replace(/”/g,"’")+"”";$("urt").textContent=(i<17?"حضرت ابوہریرہ (رضی اللہ عنہ) سے روایت ہے کہ اللہ کے رسول (ﷺ) نے فرمایا:":"حضرت ابوہریرہ (رضی اللہ عنہ) سے روایت ہے کہ اللہ کے رسول (ﷺ) نے ارشاد فرمایا:")+"\n’’"+u+"‘‘";$("r").textContent="";pop.showModal()};
+b.onclick=()=>{$("t").textContent=(i+1)+". "+t;$("a").textContent="عَنْ أَبِيْ هُرَيْرَةَ (رَضِيَ اللّٰهُ عَنْهُ) قَالَ: قَالَ رَسُوْلُ اللّٰهِ (ﷺ):\n"+a;$("en").textContent="Abu Hurayrah (may Allah be pleased with him) narrated that the Messenger of Allah (ﷺ) said:\n“"+en.replace(/“/g,"‘").replace(/”/g,"’")+"”";$("urt").textContent=(i<17?"حضرت ابوہریرہ (رضی اللہ عنہ) سے روایت ہے کہ اللہ کے رسول (ﷺ) نے فرمایا:":"حضرت ابوہریرہ (رضی اللہ عنہ) سے روایت ہے کہ اللہ کے رسول (ﷺ) نے ارشاد فرمایا:")+"\n’’"+u+"‘‘";$("r").textContent="";pop.open||pop.showModal()};
 li.append(b);$("had").append(li);
 });
 pop.addEventListener("close",()=>{$("en").textContent=$("urt").textContent=""});
+// Previous / Next: remember which dua is open, then open its neighbour
+let cur;
+const prev=$("prev"),next=$("next"),near=k=>cur.parentElement[k]?.firstElementChild;
+["list","rab","kal","had"].forEach(id=>$(id).addEventListener("click",e=>{
+const b=e.target.closest("button.item");if(!b)return;
+cur=b;
+$("ut").textContent=id==="list"?b.querySelector(".ur").textContent:"";
+prev.disabled=!near("previousElementSibling");next.disabled=!near("nextElementSibling");
+pop.scrollTop=0;
+}));
+prev.onclick=()=>{near("previousElementSibling")?.click();if(prev.disabled)next.focus()};
+next.onclick=()=>{near("nextElementSibling")?.click();if(next.disabled)prev.focus()};
 const tabs=document.querySelectorAll("button.tab");
 tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{x.setAttribute("aria-pressed",x===t);$(x.dataset.l).hidden=x!==t})});
 </script>
